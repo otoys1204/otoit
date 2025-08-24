@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi RFID - Detail Proyek</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variabel CSS */
+        :root {
+            --primary: #2563eb;
+            --secondary: #0f172a;
+            --accent: #f97316;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--secondary);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin: 0 15px;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 120px 0 20px;
+            background-color: #f1f5f9;
+        }
+
+        .breadcrumb-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-content a {
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .breadcrumb-content a:hover {
+            color: var(--accent);
+        }
+
+        .breadcrumb-content i {
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        /* Project Detail */
+        .project-detail {
+            padding: 40px 0 80px;
+        }
+
+        .project-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .project-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .project-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+        }
+
+        .project-meta-item i {
+            color: var(--primary);
+        }
+
+        /* Project Gallery */
+        .project-gallery {
+            margin-bottom: 50px;
+        }
+
+        .gallery-main {
+            position: relative;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 500px;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-thumb {
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .gallery-thumb.active, .gallery-thumb:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .gallery-control {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-control:hover {
+            background-color: white;
+            transform: scale(1.1);
+        }
+
+        .gallery-control i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        /* Project Content */
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+
+        .project-info {
+            margin-bottom: 30px;
+        }
+
+        .project-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .project-info h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .project-info p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .project-details {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .details-list {
+            margin-bottom: 25px;
+        }
+
+        .details-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .details-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .detail-value {
+            color: var(--gray);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Related Projects */
+        .related-projects {
+            background-color: #f1f5f9;
+            padding: 80px 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a101a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        .footer-links ul li a:hover {
+            opacity: 1;
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .project-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-details {
+                order: -1;
+                margin-bottom: 40px;
+            }
+            
+            .gallery-main {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background-color: white;
+                width: 250px;
+                height: 100vh;
+                flex-direction: column;
+                padding: 40px 20px;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: 0.4s;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .gallery-main {
+                height: 300px;
+            }
+            
+            .gallery-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .project-header h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+            
+            .gallery-main {
+                height: 250px;
+            }
+            
+            .project-meta {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">OTO<span>IT</span></a>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html#home">Beranda</a></li>
+                <li><a href="index.html#about">Tentang</a></li>
+                <li><a href="index.html#services">Layanan</a></li>
+                <li><a href="index.html#projects">Proyek</a></li>
+                <li><a href="index.html#team">Tim</a></li>
+                <li><a href="index.html#contact">Kontak</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-content">
+                <a href="index.html">Beranda</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="index.html#projects">Proyek</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Absensi RFID</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Detail -->
+    <section class="section project-detail">
+        <div class="container">
+            <div class="project-header">
+                <h1>Absensi Berbasis RFID Card</h1>
+                <p>Sistem presensi modern dengan teknologi RFID untuk efisiensi dan akurasi tinggi</p>
+                <div class="project-meta">
+                    <div class="project-meta-item">
+                        <i class="far fa-calendar"></i>
+                        <span>10 Mei 2024</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span>IoT & Hardware</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <i class="fas fa-user"></i>
+                        <span>Klien: Sekolah Pintar Indonesia</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-gallery">
+                <div class="gallery-main">
+                    <img src="to.png" alt="Sistem Absensi RFID" id="mainImage">
+                    <div class="gallery-controls">
+                        <div class="gallery-control prev" id="prevBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="gallery-control next" id="nextBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-nav">
+                    <div class="gallery-thumb active" data-image="to.png">
+                        <img src="to.png" alt="Dashboard Absensi">
+                    </div>
+                    <div class="gallery-thumb" data-image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="RFID Reader">
+                    </div>
+                    <div class="gallery-thumb" data-image="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80">
+                        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="RFID Card">
+                    </div>
+                    <div class="gallery-thumb" data-image="https://images.unsplash.com/photo-1581092921461-eab62e97a780?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80">
+                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mobile App">
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-content">
+                <div class="project-info">
+                    <h2>Tentang Proyek</h2>
+                    <p>Sistem Absensi Berbasis RFID Card adalah solusi inovatif yang dikembangkan untuk menggantikan sistem presensi manual yang memakan waktu dan rentan terhadap kesalahan. Sistem ini memanfaatkan teknologi RFID (Radio Frequency Identification) untuk mendeteksi kehadiran secara otomatis, cepat, dan akurat.</p>
+                    <p>Proyek ini dimulai dari kebutuhan klien untuk memiliki sistem presensi yang dapat memantau kehadiran siswa dan guru secara real-time, menghasilkan laporan otomatis, serta terintegrasi dengan sistem manajemen sekolah yang sudah ada.</p>
+                    
+                    <h2>Fitur Utama</h2>
+                    <ul class="feature-list">
+                        <li>Presensi otomatis dengan tap kartu RFID</li>
+                        <li>Deteksi kedatangan dan kepulangan secara akurat</li>
+                        <li>Notifikasi real-time untuk orang tua (via WhatsApp/Email)</li>
+                        <li>Laporan kehadiran harian, mingguan, dan bulanan</li>
+                        <li>Manajemen data siswa dan guru</li>
+                        <li>Integrasi dengan sistem akademik existing</li>
+                        <li>Dashboard analitik untuk monitoring</li>
+                        <li>Aplikasi mobile untuk akses data dimanapun</li>
+                        <li>Backup data otomatis ke cloud</li>
+                    </ul>
+                    
+                    <h2>Teknologi yang Digunakan</h2>
+                    <div class="tech-stack">
+                        <span class="tech-item">Arduino</span>
+                        <span class="tech-item">RFID Reader</span>
+                        <span class="tech-item">Node.js</span>
+                        <span class="tech-item">React.js</span>
+                        <span class="tech-item">MySQL</span>
+                        <span class="tech-item">REST API</span>
+                        <span class="tech-item">WhatsApp API</span>
+                        <span class="tech-item">Cloud Storage</span>
+                    </div>
+                    <p>Sistem ini terdiri dari perangkat keras (RFID reader dan kartu) yang terhubung dengan mikrokontroler Arduino, yang mengirimkan data ke server melalui koneksi WiFi. Aplikasi web dibangun dengan React.js untuk antarmuka yang responsif, sedangkan backend menggunakan Node.js dengan database MySQL untuk menyimpan data presensi.</p>
+                    <p>Untuk notifikasi, sistem terintegrasi dengan WhatsApp Business API yang mengirimkan pemberitahuan kehadiran kepada orang tua secara otomatis. Seluruh data juga disinkronisasi dengan cloud storage untuk backup dan keamanan.</p>
+                    
+                    <h2>Hasil yang Dicapai</h2>
+                    <p>Setelah implementasi sistem, klien melaporkan pengurangan waktu pengolahan data presensi hingga 90%. Akurasi data kehadiran meningkat menjadi 99,8% dibandingkan dengan sistem manual sebelumnya yang hanya mencapai 85% akurasi.</p>
+                    <p>Sistem ini berhasil memantau kehadiran lebih dari 1.200 siswa dan 80 guru secara efisien. Orang tua menerima notifikasi kehadiran anak mereka dalam waktu kurang dari 10 detik setelah tap kartu, meningkatkan kepuasan dan engagement orang tua dengan sekolah.</p>
+                </div>
+                
+                <div class="project-details">
+                    <h2>Detail Proyek</h2>
+                    <div class="details-list">
+                        <div class="details-item">
+                            <span class="detail-label">Klien</span>
+                            <span class="detail-value">Sekolah Pintar Indonesia</span>
+                        </div>
+                        <div class="details-item">
+                            <span class="detail-label">Tanggal</span>
+                            <span class="detail-value">10 Mei 2024</span>
+                        </div>
+                        <div class="details-item">
+                            <span class="detail-label">Kategori</span>
+                            <span class="detail-value">IoT & Hardware</span>
+                        </div>
+                        <div class="details-item">
+                            <span class="detail-label">Durasi</span>
+                            <span class="detail-value">3 Bulan</span>
+                        </div>
+                        <div class="details-item">
+                            <span class="detail-label">Tim</span>
+                            <span class="detail-value">4 Orang</span>
+                        </div>
+                        <div class="details-item">
+                            <span class="detail-label">Status</span>
+                            <span class="detail-value">Selesai</span>
+                        </div>
+                        <div class="details-item">
+                            <span class="detail-label">Pengguna</span>
+                            <span class="detail-value">1.200+ Siswa</span>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="#contact" class="btn">Konsultasi Proyek Serupa</a>
+                        <a href="index.html#projects" class="btn btn-outline">Lihat Proyek Lain</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Projects -->
+    <section class="section related-projects">
+        <div class="container">
+            <h2 class="section-title">Proyek Terkait</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <a href="detail_ai.html">
+                    <img src="to1.png" alt="AI OTO">
+                    <div class="project-overlay">
+                        <h3>AI OTO</h3>
+                        <p>AI Development</p>
+                    </div>
+                    </a>
+                </div>
+                <div class="project-card">
+                    <a href="detail_ecomerce.html">
+                    <img src="to2.png" alt="E-Commerce OTO">
+                    <div class="project-overlay">
+                        <h3>E-Commerce OTO</h3>
+                        <p>Web Development</p>
+                    </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">OTO<span>IT</span></a>
+                    <p>Kami adalah perusahaan yang berfokus pada pengembangan solusi digital inovatif untuk bisnis di berbagai industri.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Tautan Cepat</h4>
+                    <ul>
+                        <li><a href="index.html#home">Beranda</a></li>
+                        <li><a href="index.html#about">Tentang Kami</a></li>
+                        <li><a href="index.html#services">Layanan</a></li>
+                        <li><a href="index.html#projects">Proyek</a></li>
+                        <li><a href="index.html#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Layanan Kami</h4>
+                    <ul>
+                        <li><a href="index.html#services">Pengembangan Web</a></li>
+                        <li><a href="index.html#services">Aplikasi Mobile</a></li>
+                        <li><a href="index.html#services">Digital Marketing</a></li>
+                        <li><a href="index.html#services">UI/UX Design</a></li>
+                        <li><a href="index.html#services">Konsultasi IT</a></li>
+                        <li><a href="index.html#services">Maintenance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Limo, Depok, Indonesia</li>
+                        <li><i class="fas fa-phone"></i> +62 857-1729-2178</li>
+                        <li><i class="fas fa-envelope"></i> mlbbto28@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 OTO IT. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Sticky Header
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            
+            if (navMenu.classList.contains('active')) {
+                hamburger.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Close mobile menu when clicking on a nav link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Image Gallery
+        const mainImage = document.getElementById('mainImage');
+        const thumbnails = document.querySelectorAll('.gallery-thumb');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        let currentImageIndex = 0;
+        
+        // Set up thumbnail click events
+        thumbnails.forEach((thumb, index) => {
+            thumb.addEventListener('click', () => {
+                setActiveImage(index);
+            });
+        });
+        
+        // Set up navigation buttons
+        prevBtn.addEventListener('click', () => {
+            navigateImages(-1);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            navigateImages(1);
+        });
+        
+        function setActiveImage(index) {
+            // Remove active class from all thumbnails
+            thumbnails.forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            
+            // Add active class to clicked thumbnail
+            thumbnails[index].classList.add('active');
+            
+            // Update main image
+            const newImageSrc = thumbnails[index].getAttribute('data-image');
+            mainImage.src = newImageSrc;
+            
+            // Update current index
+            currentImageIndex = index;
+        }
+        
+        function navigateImages(direction) {
+            let newIndex = currentImageIndex + direction;
+            
+            // Handle wrap-around
+            if (newIndex < 0) {
+                newIndex = thumbnails.length - 1;
+            } else if (newIndex >= thumbnails.length) {
+                newIndex = 0;
+            }
+            
+            setActiveImage(newIndex);
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
